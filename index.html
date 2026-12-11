@@ -781,6 +781,26 @@
     .area-box p { font-size: 0.95rem; color: #8ba3c0; line-height: 1.6; margin-bottom: 6px; }
     .area-box a { color: #5eead4; font-weight: 700; }
 
+    /* Mobile QA fix Dec 11: hamburger was hidden by cascade.
+       The base .hamburger { display: none } rule sits AFTER the
+       @media (max-width: 768px) { .hamburger { display: flex } }
+       rule, so at equal specificity the later rule won and the
+       button was display:none on every viewport. This block comes
+       last, so it wins. It also lifts the sticky nav above the
+       menu overlay (which previously covered the header) and keeps
+       the button above the slide-in panel so it stays tappable. */
+    .nav-wrap { z-index: 1000; }
+    .hamburger { position: relative; z-index: 1001; flex-shrink: 0; }
+    .mobile-overlay { z-index: 999; }
+    @media (max-width: 768px) {
+      .hamburger { display: flex !important; }
+      .nav { gap: 10px; }
+      .nav-links { z-index: 1000; }
+      .hero-slide { object-position: center 28%; }
+      .mobile-cta { padding: 10px 88px 10px 14px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+      .mobile-cta a { white-space: nowrap; font-size: 0.9rem; }
+    }
+
   </style>
   <link rel="icon" type="image/jpeg" href="/logo.jpg" />
   <link rel="apple-touch-icon" href="/logo.jpg" />
@@ -790,8 +810,7 @@
   <div class="nav-wrap">
     <div class="nav">
       <div class="nav-logo"><img src="/logo.jpg" alt="Spare Human Services" style="height:44px;width:44px;object-fit:contain;border-radius:8px;background:white;padding:3px;" /> <span class="nav-logo-text">Spare Human Services</span></div>
-      <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
-      <div class="nav-links">
+      <div class="nav-links" id="mobile-nav">
         <a href="#services">Services</a>
         <a href="#why">Why Us</a>
         <a href="#coverage">Coverage</a>
@@ -808,6 +827,7 @@
         <a class="nav-phone" href="/book.html" style="background:transparent;border:1px solid #5eead4;color:#5eead4;">Book Now</a>
         <a class="nav-phone" href="tel:7273866349">(727) 386-6349</a>
       </div>
+      <button class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
     </div>
   </div>
 
@@ -1200,14 +1220,32 @@
 <!--Start of Tawk.to Script-->
 <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-(function(){
-var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-s1.async=true;
-s1.src='https://embed.tawk.to/6a4ac51e731e1b1d41fab0a9/1jsq1404f';
-s1.charset='UTF-8';
-s1.setAttribute('crossorigin','*');
-s0.parentNode.insertBefore(s1,s0);
-})();
+/* Mobile QA fix Dec 11: lift the chat bubble above the sticky
+   mobile booking bar (bar is about 64px tall) so it never covers
+   the "Call or Text" button, and keep the widget minimised on
+   load so its greeting popup never covers the hero CTAs. */
+Tawk_API.customStyle={visibility:{desktop:{position:'br',xOffset:20,yOffset:20},mobile:{position:'br',xOffset:16,yOffset:84}}};
+Tawk_API.onLoad=function(){ if(window.innerWidth<=768){ try{Tawk_API.minimize();}catch(e){} } };
+function loadTawk(){
+  var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+  s1.async=true;
+  s1.src='https://embed.tawk.to/6a4ac51e731e1b1d41fab0a9/1jsq1404f';
+  s1.charset='UTF-8';
+  s1.setAttribute('crossorigin','*');
+  s0.parentNode.insertBefore(s1,s0);
+}
+if(window.innerWidth<=768){
+  /* On phones, do not load chat until the visitor has had a clear
+     look at the hero: 8 seconds, or first scroll / touch / click. */
+  var tawkLoaded=false;
+  function loadTawkOnce(){ if(tawkLoaded) return; tawkLoaded=true; loadTawk(); }
+  setTimeout(loadTawkOnce, 8000);
+  ['scroll','touchstart','click'].forEach(function(ev){
+    window.addEventListener(ev, loadTawkOnce, {once:true, passive:true});
+  });
+} else {
+  loadTawk();
+}
 </script>
 <!--End of Tawk.to Script-->
   <script>
@@ -1274,6 +1312,7 @@ document.addEventListener('DOMContentLoaded', function() {
     hamburger.classList.toggle('active');
     navLinks.classList.toggle('open');
     overlay.classList.toggle('show');
+    hamburger.setAttribute('aria-expanded', navLinks.classList.contains('open') ? 'true' : 'false');
     document.body.style.overflow = navLinks.classList.contains('open') ? 'hidden' : '';
   }
   hamburger.addEventListener('click', toggleMenu);
