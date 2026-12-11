@@ -449,11 +449,11 @@
     .hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center center; opacity: 0.35; }
     .hero-slides { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
     .hero-slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center center; opacity: 0; transition: opacity 1.5s ease-in-out; }
-    .hero-slide.active { opacity: 0.38; }
+    .hero-slide.active { opacity: 1; }
     .hero-dots { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10; }
     .hero-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.25); cursor: pointer; transition: background 0.3s; }
     .hero-dot.active { background: #5eead4; }
-    .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(10,22,40,0.75) 0%, rgba(10,22,40,0.5) 50%, rgba(15,52,96,0.35) 100%); }
+    .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(90deg, rgba(10,22,40,0.72) 0%, rgba(10,22,40,0.45) 55%, rgba(10,22,40,0.18) 100%); }
     .hero-content { position: relative; max-width: 1200px; margin: 0 auto; padding: 80px 24px; width: 100%; }
     .hero-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(94,234,212,0.12); border: 1px solid rgba(94,234,212,0.3); color: #5eead4; padding: 8px 18px; border-radius: 100px; font-size: 0.78rem; font-weight: 700; margin-bottom: 20px; }
     .hero h1 { font-size: clamp(2.4rem, 5.5vw, 3.8rem); font-weight: 800; line-height: 1.08; color: #fff; margin-bottom: 16px; max-width: 700px; }
@@ -708,6 +708,55 @@
     }
 
   
+    /* Hamburger button (mobile) - was unstyled, so the menu button was invisible */
+    .hamburger { display: none; flex-direction: column; justify-content: center; align-items: center; gap: 5px; width: 44px; height: 44px; min-width: 44px; background: rgba(94,234,212,0.08); border: 1px solid rgba(94,234,212,0.3); border-radius: 12px; cursor: pointer; padding: 0; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: #5eead4; border-radius: 2px; transition: transform 0.3s, opacity 0.3s; }
+    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-overlay { position: fixed; inset: 0; background: rgba(5,13,26,0.6); opacity: 0; visibility: hidden; transition: opacity 0.3s; z-index: 999; }
+    .mobile-overlay.show { opacity: 1; visibility: visible; }
+
+    /* Photo gallery carousel - real photos at full brightness, fixed 16:9 frame */
+    .gallery-section { max-width: 1000px; margin: 0 auto; padding: 48px 24px 8px; }
+    .gallery-title { font-size: 1.9rem; font-weight: 800; color: #fff; text-align: center; margin-bottom: 8px; }
+    .gallery-sub { font-size: 1rem; color: #8ba3c0; text-align: center; margin-bottom: 28px; }
+    .gallery { position: relative; border-radius: 24px; overflow: hidden; border: 1px solid rgba(94,234,212,0.2); box-shadow: 0 12px 40px rgba(0,0,0,0.35); background: #050d1a; }
+    .gallery-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; }
+    .gallery-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center center; opacity: 0; transition: opacity 0.8s ease-in-out; }
+    .gallery-slide.active { opacity: 1; }
+    .gallery-caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 20px 14px; background: linear-gradient(to top, rgba(5,13,26,0.9) 0%, rgba(5,13,26,0.4) 60%, transparent 100%); color: #e8eef5; font-size: 0.95rem; font-weight: 600; text-align: center; }
+    .gallery-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35); background: rgba(5,13,26,0.65); color: #fff; font-size: 1.4rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .gallery-arrow:hover { background: rgba(94,234,212,0.85); color: #0a1628; }
+    .gallery-prev { left: 14px; }
+    .gallery-next { right: 14px; }
+    .gallery-dots { display: flex; justify-content: center; gap: 8px; padding: 16px 0 4px; }
+    .gallery-dot { width: 12px; height: 12px; min-width: 12px; min-height: 12px; border-radius: 50%; border: none; background: rgba(255,255,255,0.25); cursor: pointer; padding: 0; }
+    .gallery-dot.active { background: #5eead4; }
+    .gallery-count { text-align: center; font-size: 0.82rem; color: #6b829e; padding-bottom: 4px; }
+    @media (max-width: 640px) {
+      .gallery-section { padding: 36px 16px 4px; }
+      .gallery-title { font-size: 1.5rem; }
+      .gallery-arrow { width: 44px; height: 44px; }
+      .gallery-prev { left: 8px; }
+      .gallery-next { right: 8px; }
+      .gallery-caption { font-size: 0.85rem; padding: 32px 12px 10px; }
+      .hero-cta { flex: 1 1 100%; justify-content: center; padding: 16px 20px; }
+    }
+
+    /* Sticky mobile call-to-action bar */
+    .mobile-cta { display: none; }
+    @media (max-width: 768px) {
+      body { padding-bottom: 64px; }
+      .nav { padding: 12px 16px; }
+      .nav-logo-text { display: none; }
+      .nav-phone[href^="tel:"] { display: none; }
+      .mobile-cta { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(10,22,40,0.97); border-top: 1px solid rgba(94,234,212,0.2); }
+      .mobile-cta a { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 100px; font-weight: 800; font-size: 0.95rem; text-align: center; }
+      .mobile-cta .cta-book { background: #5eead4; color: #0a1628; }
+      .mobile-cta .cta-call { background: transparent; border: 2px solid #5eead4; color: #5eead4; }
+    }
+
     /* Trust bar under hero */
     .trust-bar { max-width: 1200px; margin: 0 auto; padding: 28px 24px 0; position: relative; z-index: 10; }
     .trust-bar-inner { background: rgba(94,234,212,0.05); border: 1px solid rgba(94,234,212,0.18); border-radius: 20px; padding: 24px 28px; text-align: center; }
@@ -740,7 +789,7 @@
 
   <div class="nav-wrap">
     <div class="nav">
-      <div class="nav-logo"><img src="/logo.jpg" alt="Spare Human Services" style="height:44px;width:44px;object-fit:contain;border-radius:8px;background:white;padding:3px;" /> Spare Human Services</div>
+      <div class="nav-logo"><img src="/logo.jpg" alt="Spare Human Services" style="height:44px;width:44px;object-fit:contain;border-radius:8px;background:white;padding:3px;" /> <span class="nav-logo-text">Spare Human Services</span></div>
       <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
       <div class="nav-links">
         <a href="#services">Services</a>
@@ -764,10 +813,9 @@
 
   <div class="hero">
     <div class="hero-slides">
-      <img class="hero-slide active" src="/banners/banner-1.jpg" alt="Happy client dog enjoying a walk in Largo, FL" />
+      <img class="hero-slide active" src="/banners/carousel/husky-walk-1280.jpg" srcset="/banners/carousel/husky-walk-800.jpg 800w, /banners/carousel/husky-walk-1280.jpg 1280w" sizes="100vw" fetchpriority="high" alt="Happy husky client dog on a walk in Largo, FL" />
     </div>
     <div class="hero-overlay"></div>
-    <div class="hero-dots" id="hero-dots"></div>
     <div class="hero-content">
       <div class="hero-badge">🛡️ Licensed & Insured</div>
       <h1>Dog Walking & Pet Sitting in <span class="teal">Largo, FL</span></h1>
@@ -803,6 +851,31 @@
       <p>Not sure? Text your ZIP to <a href="tel:7273866349">727-386-6349</a> and I will confirm in minutes. <a href="#service-areas">See all service areas</a></p>
     </div>
   </div>
+
+  <section class="gallery-section reveal" aria-label="Photos of client dogs">
+    <h2 class="gallery-title">Happy pups, real walks in Largo</h2>
+    <p class="gallery-sub">Real client dogs on real walks and visits around Pinellas County. No stock photos.</p>
+    <div class="gallery" id="photo-gallery">
+      <div class="gallery-frame">
+      <img class="gallery-slide active" src="/banners/carousel/husky-walk-800.jpg" srcset="/banners/carousel/husky-walk-800.jpg 800w, /banners/carousel/husky-walk-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 960px" alt="Happy husky on a walk in Largo, FL" fetchpriority="high" />
+      <img class="gallery-slide" src="/banners/carousel/badger-800.jpg" srcset="/banners/carousel/badger-800.jpg 800w, /banners/carousel/badger-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 960px" alt="Badger, relaxing at home in Largo, FL" loading="lazy" decoding="async" />
+      <img class="gallery-slide" src="/banners/carousel/banner-1-800.jpg" srcset="/banners/carousel/banner-1-800.jpg 800w, /banners/carousel/banner-1-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 960px" alt="A happy client dog on a walk in Largo, FL" loading="lazy" decoding="async" />
+      <img class="gallery-slide" src="/banners/carousel/lake-golden-hour-800.jpg" srcset="/banners/carousel/lake-golden-hour-800.jpg 800w, /banners/carousel/lake-golden-hour-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 960px" alt="Golden hour at the lake in Largo, FL" loading="lazy" decoding="async" />
+      <img class="gallery-slide" src="/banners/carousel/emmet-800.jpg" srcset="/banners/carousel/emmet-800.jpg 800w, /banners/carousel/emmet-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 960px" alt="Emmet on a walk in Largo, FL" loading="lazy" decoding="async" />
+      <img class="gallery-slide" src="/banners/carousel/spooky-800.jpg" srcset="/banners/carousel/spooky-800.jpg 800w, /banners/carousel/spooky-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 960px" alt="Spooky on a walk in Largo, FL" loading="lazy" decoding="async" />
+      <img class="gallery-slide" src="/banners/carousel/pup-couch-800.jpg" srcset="/banners/carousel/pup-couch-800.jpg 800w, /banners/carousel/pup-couch-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 960px" alt="Relaxing at home after a walk" loading="lazy" decoding="async" />
+      <img class="gallery-slide" src="/banners/carousel/brown-pup-closeup-800.jpg" srcset="/banners/carousel/brown-pup-closeup-800.jpg 800w, /banners/carousel/brown-pup-closeup-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 960px" alt="A happy client pup at home in Largo, FL" loading="lazy" decoding="async" />
+      <img class="gallery-slide" src="/banners/carousel/small-pup-yard-800.jpg" srcset="/banners/carousel/small-pup-yard-800.jpg 800w, /banners/carousel/small-pup-yard-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 960px" alt="A small client pup out in the yard" loading="lazy" decoding="async" />
+      <img class="gallery-slide" src="/banners/carousel/two-pups-resting-800.jpg" srcset="/banners/carousel/two-pups-resting-800.jpg 800w, /banners/carousel/two-pups-resting-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 960px" alt="Two client pups resting at home" loading="lazy" decoding="async" />
+      <img class="gallery-slide" src="/banners/carousel/white-bridge-800.jpg" srcset="/banners/carousel/white-bridge-800.jpg 800w, /banners/carousel/white-bridge-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 960px" alt="A client dog on a bridge walk in Largo, FL" loading="lazy" decoding="async" />
+        <div class="gallery-caption" id="gallery-caption">Happy husky on a walk in Largo, FL</div>
+        <button class="gallery-arrow gallery-prev" id="gallery-prev" aria-label="Previous photo">&#8249;</button>
+        <button class="gallery-arrow gallery-next" id="gallery-next" aria-label="Next photo">&#8250;</button>
+      </div>
+      <div class="gallery-dots" id="gallery-dots"></div>
+      <p class="gallery-count" id="gallery-count">1 of 11</p>
+    </div>
+  </section>
 
   <div class="stats-bar reveal">
     <div class="stats-inner">
@@ -877,8 +950,8 @@
     <h2 class="section-title">Why pet parents choose Spare Human</h2>
     <p class="section-sub">The little things that make a big difference for your pet.</p>
     <div class="grid why-grid">
-      <div class="flip-card" onclick="this.classList.toggle('flipped')" role="button" tabindex="0" onkeypress="if(event.key==='Enter')this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front card why-item"><div class="why-icon">📍</div><h3>GPS-Tracked Walks</h3><p>Every walk is tracked so you can see the route, distance, and duration in real time.</p><span class="tap-hint">↻ See Example</span></div><div class="flip-back card" style="padding: 0; overflow: hidden; border-radius: 20px;"><div style="position: relative; width: 100%; height: 100%;"><img src="/banners/walk-report.jpg" alt="Real GPS walk report showing route map and heart rate zones" style="width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 20px;" /><div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(10,22,40,0.97) 0%, rgba(10,22,40,0.7) 60%, transparent 100%); padding: 16px 16px 12px; border-radius: 0 0 20px 20px;"><p style="color: #5eead4; font-size: 0.72rem; font-weight: 800; margin: 0 0 3px; text-transform: uppercase; letter-spacing: 0.5px;">Real walk report</p><p style="color: #e8eef5; font-size: 0.78rem; margin: 0 0 8px; line-height: 1.35;">GPS route, distance, and intensity zones — sent after every single walk.</p><span class="tap-hint" style="margin-top: 0; font-size: 0.68rem;">← Tap to Flip Back</span></div></div></div></div></div>
-      <div class="flip-card" onclick="this.classList.toggle('flipped')" role="button" tabindex="0" onkeypress="if(event.key==='Enter')this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front card why-item"><div class="why-icon">📸</div><h3>Photo Updates</h3><p>You get photos after every visit, so you always know your pet is happy and safe.</p><span class="tap-hint">↻ See Example</span></div><div class="flip-back card" style="padding: 0; overflow: hidden; border-radius: 20px;"><div style="position: relative; width: 100%; height: 100%;"><img src="/banners/walk-report.jpg" alt="Real photo update sent after a dog walk with Spare Human Services" style="width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 20px;" /><div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(10,22,40,0.97) 0%, rgba(10,22,40,0.7) 60%, transparent 100%); padding: 16px 16px 12px; border-radius: 0 0 20px 20px;"><p style="color: #5eead4; font-size: 0.72rem; font-weight: 800; margin: 0 0 3px; text-transform: uppercase; letter-spacing: 0.5px;">Real photo update</p><p style="color: #e8eef5; font-size: 0.78rem; margin: 0 0 8px; line-height: 1.35;">A photo of your pup plus the walk summary — sent the moment we're back home.</p><span class="tap-hint" style="margin-top: 0; font-size: 0.68rem;">← Tap to Flip Back</span></div></div></div></div></div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')" role="button" tabindex="0" onkeypress="if(event.key==='Enter')this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front card why-item"><div class="why-icon">📍</div><h3>GPS-Tracked Walks</h3><p>Every walk is tracked so you can see the route, distance, and duration in real time.</p><span class="tap-hint">↻ See Example</span></div><div class="flip-back card" style="padding: 0; overflow: hidden; border-radius: 20px;"><div style="position: relative; width: 100%; height: 100%;"><img src="/banners/walk-report.jpg" alt="Real GPS walk report showing route map and heart rate zones" style="width: 100%; height: 100%; object-fit: contain; background: #0a1628; display: block; border-radius: 20px;" /><div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(10,22,40,0.97) 0%, rgba(10,22,40,0.7) 60%, transparent 100%); padding: 16px 16px 12px; border-radius: 0 0 20px 20px;"><p style="color: #5eead4; font-size: 0.72rem; font-weight: 800; margin: 0 0 3px; text-transform: uppercase; letter-spacing: 0.5px;">Real walk report</p><p style="color: #e8eef5; font-size: 0.78rem; margin: 0 0 8px; line-height: 1.35;">GPS route, distance, and intensity zones — sent after every single walk.</p><span class="tap-hint" style="margin-top: 0; font-size: 0.68rem;">← Tap to Flip Back</span></div></div></div></div></div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')" role="button" tabindex="0" onkeypress="if(event.key==='Enter')this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front card why-item"><div class="why-icon">📸</div><h3>Photo Updates</h3><p>You get photos after every visit, so you always know your pet is happy and safe.</p><span class="tap-hint">↻ See Example</span></div><div class="flip-back card" style="padding: 0; overflow: hidden; border-radius: 20px;"><div style="position: relative; width: 100%; height: 100%;"><img src="/banners/carousel/two-pups-resting-800.jpg" srcset="/banners/carousel/two-pups-resting-800.jpg 800w, /banners/carousel/two-pups-resting-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 400px" loading="lazy" alt="Real photo update sent after a dog walk with Spare Human Services" style="width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 20px;" /><div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(10,22,40,0.97) 0%, rgba(10,22,40,0.7) 60%, transparent 100%); padding: 16px 16px 12px; border-radius: 0 0 20px 20px;"><p style="color: #5eead4; font-size: 0.72rem; font-weight: 800; margin: 0 0 3px; text-transform: uppercase; letter-spacing: 0.5px;">Real photo update</p><p style="color: #e8eef5; font-size: 0.78rem; margin: 0 0 8px; line-height: 1.35;">A photo of your pup plus the walk summary — sent the moment we're back home.</p><span class="tap-hint" style="margin-top: 0; font-size: 0.68rem;">← Tap to Flip Back</span></div></div></div></div></div>
       <div class="card why-item"><div class="why-icon">🐕</div><h3>Large & Reactive Dogs</h3><p>Experienced with reactive and large breeds. Calm handling and route planning for lower stress.</p></div>
       <div class="card why-item"><div class="why-icon">🌅</div><h3>Early & Same-Day</h3><p>Visits from 6am and same-day availability when life happens and you need help fast.</p></div>
       <div class="card why-item"><div class="why-icon">🩺</div><h3>Pet First Aid Certified</h3><p>American Red Cross Certified in Cat and Dog First Aid — trained to recognize and respond to pet emergencies.</p></div>
@@ -1119,6 +1192,11 @@
     <p>Spare Human Services · Largo, FL · <a href="tel:7273866349">727-386-6349</a> · <a href="mailto:ryan@sparehumanservices.com">ryan@sparehumanservices.com</a> · Licensed &amp; Insured</p>
   </footer>
 
+  <div class="mobile-cta">
+    <a class="cta-book" href="/book.html">Book Online</a>
+    <a class="cta-call" href="tel:7273866349">Call or Text</a>
+  </div>
+
 <!--Start of Tawk.to Script-->
 <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
@@ -1133,62 +1211,55 @@ s0.parentNode.insertBefore(s1,s0);
 </script>
 <!--End of Tawk.to Script-->
   <script>
-    // Hero banner carousel — add new client dog photos to the banners array
-    const heroBanners = [
-      { src: "/banners/banner-1.jpg", alt: "Happy client dog enjoying a walk in Largo, FL" },
-      { src: "/banners/banner-2.jpg", alt: "Client dog relaxing at home in Largo, FL" },
-      { src: "/banners/dog_white_bridge.jpg", alt: "Client dog on a bridge walk in Largo, FL" },
-      { src: "/banners/dog_lake_golden_hour.jpg", alt: "Client dog at the lake at golden hour in Largo, FL" },
-      { src: "/banners/dog_ice_cream_chaos.jpg", alt: "Client dog enjoying an ice cream cone treat in Largo, FL" },
-      { src: "/banners/dog_emmet_yard.jpg", alt: "Emmet the husky client dog on a walk in Largo, FL" },
-      { src: "/banners/dog_spooky_curbside.jpg", alt: "Spooky the husky client dog on a walk in Largo, FL" },
-      { src: "/banners/pet-carousel-2026-11-10-1.jpg", alt: "Happy client dog relaxing at home in Largo, FL" },
-      { src: "/banners/pet-carousel-2026-11-10-2.jpg", alt: "Happy husky client dog on a walk in Largo, FL" },
-      { src: "/banners/pet-carousel-2026-11-10-3.jpg", alt: "Happy client dog relaxing at home in Largo, FL" },
-      { src: "/banners/pet-carousel-2026-11-10-4.jpg", alt: "Small client dog enjoying time outdoors in Largo, FL" },
-      { src: "/banners/pet-carousel-2026-11-10-5.jpg", alt: "Client dogs relaxing together at home in Largo, FL" },
-      // Add more client photos here:
-      // { src: "/banners/banner-3.jpg", alt: "Client dog Bella at the park" },
-    ];
-
-    if (heroBanners.length > 1) {
-      const slidesContainer = document.querySelector('.hero-slides');
-      const dotsContainer = document.getElementById('hero-dots');
-      let currentSlide = 0;
-
-      // Create additional slides
-      heroBanners.forEach((banner, i) => {
-        if (i > 0) {
-          const img = document.createElement('img');
-          img.className = 'hero-slide';
-          img.src = banner.src;
-          img.alt = banner.alt;
-          slidesContainer.appendChild(img);
-        }
-        const dot = document.createElement('div');
-        dot.className = 'hero-dot' + (i === 0 ? ' active' : '');
-        dot.addEventListener('click', () => goToSlide(i));
-        dotsContainer.appendChild(dot);
+    // Photo gallery carousel - 11 pre-cropped 16:9 photos, one frame, no stretching
+    (function () {
+      var gallery = document.getElementById('photo-gallery');
+      if (!gallery) return;
+      var slides = gallery.querySelectorAll('.gallery-slide');
+      var dotsWrap = document.getElementById('gallery-dots');
+      var caption = document.getElementById('gallery-caption');
+      var count = document.getElementById('gallery-count');
+      var current = 0, timer = null;
+      var captions = [];
+      slides.forEach(function (img) { captions.push(img.alt); });
+      slides.forEach(function (_, i) {
+        var d = document.createElement('button');
+        d.className = 'gallery-dot' + (i === 0 ? ' active' : '');
+        d.setAttribute('aria-label', 'Go to photo ' + (i + 1));
+        d.addEventListener('click', function () { goTo(i); restart(); });
+        dotsWrap.appendChild(d);
       });
-
-      const slides = document.querySelectorAll('.hero-slide');
-      const dots = document.querySelectorAll('.hero-dot');
-
-      function goToSlide(index) {
-        slides[currentSlide].classList.remove('active');
-        dots[currentSlide].classList.remove('active');
-        currentSlide = index;
-        slides[currentSlide].classList.add('active');
-        dots[currentSlide].classList.add('active');
+      var dots = dotsWrap.querySelectorAll('.gallery-dot');
+      function goTo(i) {
+        slides[current].classList.remove('active');
+        dots[current].classList.remove('active');
+        current = (i + slides.length) % slides.length;
+        slides[current].classList.add('active');
+        dots[current].classList.add('active');
+        caption.textContent = captions[current];
+        count.textContent = (current + 1) + ' of ' + slides.length;
       }
-
-      function nextSlide() {
-        goToSlide((currentSlide + 1) % heroBanners.length);
-      }
-
-      // Auto-rotate every 6 seconds
-      setInterval(nextSlide, 6000);
-    }
+      function restart() { clearInterval(timer); timer = setInterval(function () { goTo(current + 1); }, 6000); }
+      document.getElementById('gallery-prev').addEventListener('click', function () { goTo(current - 1); restart(); });
+      document.getElementById('gallery-next').addEventListener('click', function () { goTo(current + 1); restart(); });
+      gallery.addEventListener('mouseenter', function () { clearInterval(timer); });
+      gallery.addEventListener('mouseleave', restart);
+      gallery.addEventListener('focusin', function () { clearInterval(timer); });
+      gallery.addEventListener('focusout', restart);
+      var touchX = null;
+      gallery.addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; clearInterval(timer); }, { passive: true });
+      gallery.addEventListener('touchend', function (e) {
+        if (touchX === null) return;
+        var dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 40) goTo(current + (dx < 0 ? 1 : -1));
+        touchX = null; restart();
+      }, { passive: true });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { goTo(current - 1); restart(); }
+        if (e.key === 'ArrowRight') { goTo(current + 1); restart(); }
+      });
+      restart();
+    })();
   </script>
 
 <script>
