@@ -437,12 +437,20 @@
 
     /* Nav */
     .nav-wrap { position: sticky; top: 0; z-index: 100; background: rgba(10,22,40,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(94,234,212,0.12); }
-    .nav { max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; }
-    .nav-logo { font-weight: 800; font-size: 1.25rem; color: #5eead4; display: flex; align-items: center; gap: 8px; }
-    .nav-links { display: flex; gap: 28px; }
-    .nav-links a { font-size: 0.88rem; font-weight: 600; color: #8ba3c0; }
+    .nav { max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .nav-logo { font-weight: 800; font-size: 1.2rem; color: #5eead4; display: flex; align-items: center; gap: 8px; white-space: nowrap; flex-shrink: 0; }
+    .nav-logo-text { white-space: nowrap; }
+    .nav-links { display: flex; gap: 22px; align-items: center; }
+    .nav-links a { font-size: 0.88rem; font-weight: 600; color: #8ba3c0; white-space: nowrap; }
     .nav-links a:hover { color: #5eead4; }
-    .nav-phone { background: #5eead4; color: #0a1628; padding: 10px 22px; border-radius: 100px; font-weight: 800; font-size: 0.88rem; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .nav-phone { background: #5eead4; color: #0a1628; padding: 10px 20px; border-radius: 100px; font-weight: 800; font-size: 0.88rem; white-space: nowrap; }
+    .nav-phone-tel { background: transparent; border: 1px solid #5eead4; color: #5eead4; }
+    /* Desktop nav cleanup Dec 11: hide the phone pill on narrower
+       desktops so Book Now stays visible, and drop the logo text
+       below 1024px so the six core links fit on one line. */
+    @media (max-width: 1150px) { .nav-phone-tel { display: none; } }
+    @media (max-width: 1024px) { .nav-logo-text { display: none; } }
 
     /* Hero */
     .hero { position: relative; min-height: 720px; overflow: hidden; display: flex; align-items: center; }
@@ -848,20 +856,15 @@
       <button class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
       <div class="nav-links" id="mobile-nav">
         <a href="#services">Services</a>
-        <a href="#why">Why Us</a>
         <a href="#coverage">Coverage</a>
         <a href="/blog/">Blog</a>
         <a href="#reviews">Reviews</a>
-      <a href="/review.html" style="color:#5eead4;">Leave a Review</a>
-        <a href="/story.html">My Story</a>
         <a href="#faq">FAQ</a>
         <a href="/referrals.html">Referrals</a>
-      <a href="/cancellation-policy.html">Cancellation Policy</a>
-        <a href="/intake.html" style="color: #5eead4;">New Clients</a>
       </div>
-      <div style="display:flex;align-items:center;gap:12px;">
+      <div class="nav-actions">
         <a class="nav-phone" href="/book.html" style="background:transparent;border:1px solid #5eead4;color:#5eead4;">Book Now</a>
-        <a class="nav-phone" href="tel:7273866349">(727) 386-6349</a>
+        <a class="nav-phone nav-phone-tel" href="tel:7273866349">Call (727) 386-6349</a>
       </div>
     </div>
   </div>
@@ -1238,12 +1241,14 @@
     <div class="footer-links">
       <a href="/book.html">Book Now</a>
       <a href="#services">Services</a>
+      <a href="#why">Why Us</a>
       <a href="/blog/">Blog</a>
       <a href="#reviews">Reviews</a>
       <a href="/review.html" style="color:#5eead4;">Leave a Review</a>
       <a href="/story.html">My Story</a>
         <a href="#faq">FAQ</a>
       <a href="/referrals.html">Referrals</a>
+      <a href="/cancellation-policy.html">Cancellation Policy</a>
       <a href="/clearwater-beach.html">Service Areas</a>
       <a href="/intake.html">Client Intake</a>
       <a href="https://www.instagram.com/sparehumanserviceslargo/">Instagram</a>
