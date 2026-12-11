@@ -1383,11 +1383,13 @@ document.getElementById('chat-fab').addEventListener('click', openChat);
         d.type = 'button';
         d.className = 'gallery-dot' + (i === 0 ? ' active' : '');
         d.setAttribute('aria-label', 'Go to photo ' + (i + 1));
+        /* Click only: the dots already have touch-action: manipulation, so
+           mobile browsers fire click promptly on tap. A second touchend
+           handler here double-fired with the gallery swipe handler below:
+           one tap ran goTo(i) and then, if the finger drifted left, the
+           swipe handler ran goTo(current + 1) on the same tap, landing
+           one slide ahead (dot 5 showed slide 6). One handler, one jump. */
         d.addEventListener('click', function () { goTo(i); restart(); });
-        /* Touchend as well as click: on some phones the tap is swallowed
-           before click fires, which made the dots look dead. preventDefault
-           here stops the duplicate click that would follow the tap. */
-        d.addEventListener('touchend', function (e) { e.preventDefault(); goTo(i); restart(); }, { passive: false });
         dotsWrap.appendChild(d);
       });
       var dots = dotsWrap.querySelectorAll('.gallery-dot');
@@ -1407,13 +1409,19 @@ document.getElementById('chat-fab').addEventListener('click', openChat);
       gallery.addEventListener('mouseleave', restart);
       gallery.addEventListener('focusin', function () { clearInterval(timer); });
       gallery.addEventListener('focusout', restart);
-      var touchX = null;
-      gallery.addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; clearInterval(timer); }, { passive: true });
+      var touchX = null, touchOnControl = false;
+      gallery.addEventListener('touchstart', function (e) {
+        touchX = e.touches[0].clientX;
+        /* A tap on a dot or arrow is a control tap, not a swipe: ignore it
+           in the swipe handler below, or the same tap jumps twice. */
+        touchOnControl = !!e.target.closest('.gallery-dot, .gallery-arrow');
+        clearInterval(timer);
+      }, { passive: true });
       gallery.addEventListener('touchend', function (e) {
         if (touchX === null) return;
         var dx = e.changedTouches[0].clientX - touchX;
-        if (Math.abs(dx) > 40) goTo(current + (dx < 0 ? 1 : -1));
-        touchX = null; restart();
+        if (!touchOnControl && Math.abs(dx) > 40) goTo(current + (dx < 0 ? 1 : -1));
+        touchX = null; touchOnControl = false; restart();
       }, { passive: true });
       document.addEventListener('keydown', function (e) {
         if (e.key === 'ArrowLeft') { goTo(current - 1); restart(); }
