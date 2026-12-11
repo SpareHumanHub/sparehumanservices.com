@@ -728,16 +728,23 @@
     .gallery-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; }
     .gallery-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center center; opacity: 0; transition: opacity 0.8s ease-in-out; }
     .gallery-slide.active { opacity: 1; }
-    .gallery-caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 20px 14px; background: linear-gradient(to top, rgba(5,13,26,0.9) 0%, rgba(5,13,26,0.4) 60%, transparent 100%); color: #e8eef5; font-size: 0.95rem; font-weight: 600; text-align: center; }
+    .gallery-caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 20px 48px; background: linear-gradient(to top, rgba(5,13,26,0.9) 0%, rgba(5,13,26,0.4) 60%, transparent 100%); color: #e8eef5; font-size: 0.95rem; font-weight: 600; text-align: center; }
     .gallery-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35); background: rgba(5,13,26,0.65); color: #fff; font-size: 1.4rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .gallery-arrow:hover { background: rgba(94,234,212,0.85); color: #0a1628; }
     .gallery-prev { left: 14px; }
     .gallery-next { right: 14px; }
-    /* Dec 11 QA fix: dots were 12px targets and could be covered by the
-       fixed mobile bar / Tawk bubble, so taps were refused or swallowed.
-       Now 32px hit targets with the visible dot drawn inside, stacked
-       above anything inside the gallery. */
-    .gallery-dots { position: relative; z-index: 6; display: flex; justify-content: center; gap: 4px; padding: 12px 0 8px; pointer-events: auto; }
+    /* Dec 11 QA fix, final: dots were in normal flow below the frame
+       with z-index 6, so when scrolled near the bottom of the viewport
+       the fixed sticky bar (z-index 900) covered them and taps were
+       refused as covered. Arrows worked because they sit mid-frame.
+       Dots are now overlaid INSIDE the frame at the bottom (above the
+       caption text, which has extra bottom padding to clear them),
+       with z-index 1000 so they paint and receive taps above the
+       fixed sticky bar even if the frame bottom sits under it.
+       The gallery section also gets 96px bottom padding on mobile
+       so the dots can be scrolled well clear of the bar. */
+    .gallery-dots { position: absolute; left: 0; right: 0; bottom: 8px; z-index: 1000; display: flex; justify-content: center; gap: 4px; padding: 0; pointer-events: auto; }
+    @media (max-width: 768px) { .gallery-section { padding-bottom: 96px; } }
     .gallery-dot { width: 32px; height: 32px; min-width: 32px; min-height: 32px; border-radius: 50%; border: none; background: transparent; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
     .gallery-dot::after { content: ''; width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,0.25); transition: background 0.3s, transform 0.3s; }
     .gallery-dot.active::after { background: #5eead4; transform: scale(1.3); }
@@ -748,7 +755,7 @@
       .gallery-arrow { width: 44px; height: 44px; }
       .gallery-prev { left: 8px; }
       .gallery-next { right: 8px; }
-      .gallery-caption { font-size: 0.85rem; padding: 32px 12px 10px; }
+      .gallery-caption { font-size: 0.85rem; padding: 32px 12px 44px; }
       .hero-cta { flex: 1 1 100%; justify-content: center; padding: 16px 20px; }
     }
 
@@ -903,7 +910,11 @@
     </div>
   </div>
 
-  <section class="gallery-section reveal" aria-label="Photos of client dogs">
+  <!-- No "reveal" class here on purpose: .reveal uses transform, which
+       creates a stacking context that traps the gallery dots' z-index
+       below the fixed sticky bar. Without it the dots' z-index 1000
+       reaches the root stacking context and paints above the bar. -->
+  <section class="gallery-section" aria-label="Photos of client dogs">
     <h2 class="gallery-title">Happy pups, real walks in Largo</h2>
     <p class="gallery-sub">Real client dogs on real walks and visits around Pinellas County. No stock photos.</p>
     <div class="gallery" id="photo-gallery">
@@ -923,8 +934,8 @@
         <div class="gallery-caption" id="gallery-caption">A happy walk in Largo, FL</div>
         <button class="gallery-arrow gallery-prev" id="gallery-prev" aria-label="Previous photo">&#8249;</button>
         <button class="gallery-arrow gallery-next" id="gallery-next" aria-label="Next photo">&#8250;</button>
+        <div class="gallery-dots" id="gallery-dots"></div>
       </div>
-      <div class="gallery-dots" id="gallery-dots"></div>
       <p class="gallery-count" id="gallery-count">1 of 12</p>
     </div>
   </section>
