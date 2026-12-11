@@ -707,6 +707,31 @@
       .review-card::before { font-size: 3rem; top: 4px; right: 12px; }
     }
 
+  
+    /* Trust bar under hero */
+    .trust-bar { max-width: 1200px; margin: 0 auto; padding: 28px 24px 0; position: relative; z-index: 10; }
+    .trust-bar-inner { background: rgba(94,234,212,0.05); border: 1px solid rgba(94,234,212,0.18); border-radius: 20px; padding: 24px 28px; text-align: center; }
+    .trust-bar .stars-line { font-size: 1.05rem; font-weight: 800; color: #fff; margin-bottom: 8px; }
+    .trust-bar .stars-line .stars { color: #5eead4; letter-spacing: 2px; }
+    .trust-bar .stars-line a { color: #5eead4; text-decoration: underline; }
+    .trust-bar blockquote { font-size: 0.98rem; color: #c8d6e5; line-height: 1.6; max-width: 720px; margin: 0 auto 6px; }
+    .trust-bar .quote-author { font-size: 0.85rem; color: #5eead4; font-weight: 700; }
+    .hero-referral { margin-top: 22px; font-size: 0.98rem; color: #c8d6e5; line-height: 1.6; max-width: 560px; }
+    .hero-referral a { color: #5eead4; font-weight: 700; text-decoration: underline; }
+    /* How it works steps */
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; max-width: 900px; margin: 0 auto 28px; text-align: left; }
+    .step-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; padding: 28px 24px; }
+    .step-num { width: 44px; height: 44px; border-radius: 50%; background: rgba(94,234,212,0.12); border: 1.5px solid rgba(94,234,212,0.5); color: #5eead4; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; font-weight: 800; margin-bottom: 14px; }
+    .step-card h3 { font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .step-card p { font-size: 0.92rem; color: #8ba3c0; line-height: 1.6; margin-bottom: 0; }
+
+    /* Service area box */
+    .area-box { max-width: 1200px; margin: 24px auto 0; padding: 0 24px; position: relative; z-index: 10; }
+    .area-box-inner { background: rgba(255,255,255,0.03); border: 1px solid rgba(94,234,212,0.15); border-radius: 20px; padding: 24px 28px; text-align: center; }
+    .area-box h2 { font-size: 1.25rem; font-weight: 800; color: #fff; margin-bottom: 8px; }
+    .area-box p { font-size: 0.95rem; color: #8ba3c0; line-height: 1.6; margin-bottom: 6px; }
+    .area-box a { color: #5eead4; font-weight: 700; }
+
   </style>
   <link rel="icon" type="image/jpeg" href="/logo.jpg" />
   <link rel="apple-touch-icon" href="/logo.jpg" />
@@ -751,6 +776,7 @@
         <a class="hero-cta" href="/book.html">🗓️ Book Online Instantly</a>
         <a class="hero-cta" href="tel:7273866349" style="background:transparent;border:2px solid #5eead4;color:#5eead4;box-shadow:none;">📞 Call or Text</a>
       </div>
+      <p class="hero-referral">Know someone whose dog could use a good walk? They get $5 off their first walk, and you get a free 30-minute walk. No limit. <a href="/referrals.html">How referrals work</a></p>
       <div class="hero-trust">
         <div class="trust-pill"><span>✓</span> Licensed & Insured</div>
         <div class="trust-pill"><span>✓</span> GPS Tracked Walks</div>
@@ -758,6 +784,22 @@
         <div class="trust-pill"><span>✓</span> Available from 6am</div>
         <div class="trust-pill"><span>✓</span> Pet First Aid Certified</div>
       </div>
+    </div>
+  </div>
+
+  <div class="trust-bar">
+    <div class="trust-bar-inner">
+      <p class="stars-line"><span class="stars">★★★★★</span> 5.0 on Google &middot; 6 reviews &middot; Licensed &amp; Insured &middot; Pet First Aid Certified &middot; <a href="https://www.google.com/maps/search/?api=1&query=spare+human+services+largo+fl" target="_blank" rel="noopener">Read all reviews on Google</a></p>
+      <blockquote>&ldquo;Ryan took exceptional care of my diabetic dog, Badger. He made sure Badger received his meals and insulin on schedule, kept me updated with messages and photos, and treated him like he was part of the family.&rdquo;</blockquote>
+      <p class="quote-author">Bob Runion, Google review</p>
+    </div>
+  </div>
+
+  <div class="area-box">
+    <div class="area-box-inner">
+      <h2>Do I cover your street?</h2>
+      <p>I serve Largo, Clearwater, Seminole, Dunedin, Safety Harbor, Belleair, Indian Rocks Beach, Pinellas Park, Redington Beach, St. Pete Beach, and Treasure Island.</p>
+      <p>Not sure? Text your ZIP to <a href="tel:7273866349">727-386-6349</a> and I will confirm in minutes. <a href="#service-areas">See all service areas</a></p>
     </div>
   </div>
 
@@ -775,6 +817,26 @@
       <p>If you need a reliable dog walker or pet sitter in Largo, FL, Spare Human Services offers calm, consistent care built around your pet's routine. I serve Largo, Clearwater, Seminole, Dunedin, and surrounding Pinellas County neighborhoods with dog walking, drop-in visits, in-home pet sitting, overnight care, waste removal, and pet taxi services — with photo updates, GPS-tracked walks, and availability starting at 6am.</p>
     </div>
   </div>
+
+  <div class="section reveal" id="reviews" style="padding-top: 0;">
+    <h2 class="section-title">What pet parents say</h2>
+    <p class="section-sub">Real reviews from real clients.</p>
+    <div class="grid reviews-grid">
+      <div class="card review-card reveal reveal-delay-1"><div class="stars">⭐⭐⭐⭐⭐</div><p>"My dog actually looks forward to his services. When I come home from vacation, my dog Vader is so happy. Thank you very much Ryan."</p><div class="author">— David Riposo · Google Business</div></div>
+      <div class="card review-card reveal reveal-delay-2"><div class="stars">⭐⭐⭐⭐⭐</div><p>"So grateful to have found someone local I can actually trust with my pets. Highly recommend Spare Human Services!"</p><div class="author">— Facebook Recommendation</div></div>
+      <div class="card review-card reveal reveal-delay-3"><div class="stars">⭐⭐⭐⭐⭐</div><p>"Ryan did a great job taking care of my puppers while I was out of town for a few days. He was always responsive and ready to answer any of my questions. I will be having him take care of my dogs anytime I need some assistance."</p><div class="author">— Eric P. · Rover · Nov 2023</div></div><div class="card review-card reveal reveal-delay-4"><div class="stars">⭐⭐⭐⭐⭐</div><p>"We have had great experience using Spare Human Services. Leia looks forward to her long walks with Ryan. He communicates well, provides pictures, and is on time. Thank you Ryan!"</p><div class="author">— Karen McDaris · Google Business</div></div>
+      <div class="card review-card reveal reveal-delay-5"><div class="stars">⭐⭐⭐⭐⭐</div><p>"Ryan took exceptional care of my diabetic dog, Badger, and I couldn't be happier with the experience. Caring for a diabetic dog requires attention to detail, consistency, and compassion, and Ryan exceeded my expectations in every way. He made sure Badger received his meals and insulin on schedule, kept me updated with messages and photos, and treated him like he was part of the family. It gave me complete peace of mind knowing Badger was in such capable and caring hands. I highly recommend Ryan to anyone looking for a trustworthy, dependable, and compassionate dog sitter—especially if your pet has special medical needs."</p><div class="author">— Bob Runion · Google Business</div></div>
+      <div class="card review-card reveal reveal-delay-5"><div class="stars">⭐⭐⭐⭐⭐</div><p>"Working with Ryan at Spare Human Services has been an absolute game changer for me and my pack of five dogs — and when I say five very different personalities, I mean VERY different personalities! Ryan has taken the time to get to know each of them individually, understand what they need, and meet them where they are. He's been working with Emmitt on walking properly on a leash, and Ryan is patient and consistent with him — I'm already seeing a difference. The peace of mind that comes from knowing my dogs are comfortable and in good hands is priceless."</p><div class="author">— Susan Fousek · Google Business</div></div>
+      <div class="card review-card reveal reveal-delay-6"><div class="stars">⭐⭐⭐⭐⭐</div><p>"I had such a great experience with Spare Human Services! Ryan has been wonderful with Maddie and it’s such a relief knowing she’s in good hands when she’s out for her walks. Ryan is very well spoken, reliable, and on time, and my girl Maddie loves him! You can tell there’s genuine care and attention put into the services provided. I appreciate the reliability, communication, and the peace of mind that comes with knowing Maddie is being well taken care of when with Spare Human Services. Highly recommend!"</p><div class="author">— Kendell Presch · Google Business</div></div>
+    </div>
+  </div>
+
+
+  <!-- Review CTA -->
+  <div style="text-align:center; padding: 20px 24px 40px;">
+    <a href="/review.html" style="display:inline-flex; align-items:center; gap:8px; background: rgba(94,234,212,0.08); border: 1px solid rgba(94,234,212,0.25); color: #5eead4; padding: 14px 32px; border-radius: 100px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: all 0.2s ease;">⭐ Share Your Experience — Leave a Review</a>
+  </div>
+</div>
 
   <div class="section reveal" id="services" style="padding-top: 0;">
     <h2 class="section-title">Services</h2>
@@ -961,26 +1023,6 @@
     </div>
   </div>
 
-  <div class="section reveal" id="reviews" style="padding-top: 0;">
-    <h2 class="section-title">What pet parents say</h2>
-    <p class="section-sub">Real reviews from real clients.</p>
-    <div class="grid reviews-grid">
-      <div class="card review-card reveal reveal-delay-1"><div class="stars">⭐⭐⭐⭐⭐</div><p>"My dog actually looks forward to his services. When I come home from vacation, my dog Vader is so happy. Thank you very much Ryan."</p><div class="author">— David Riposo · Google Business</div></div>
-      <div class="card review-card reveal reveal-delay-2"><div class="stars">⭐⭐⭐⭐⭐</div><p>"So grateful to have found someone local I can actually trust with my pets. Highly recommend Spare Human Services!"</p><div class="author">— Facebook Recommendation</div></div>
-      <div class="card review-card reveal reveal-delay-3"><div class="stars">⭐⭐⭐⭐⭐</div><p>"Ryan did a great job taking care of my puppers while I was out of town for a few days. He was always responsive and ready to answer any of my questions. I will be having him take care of my dogs anytime I need some assistance."</p><div class="author">— Eric P. · Rover · Nov 2023</div></div><div class="card review-card reveal reveal-delay-4"><div class="stars">⭐⭐⭐⭐⭐</div><p>"We have had great experience using Spare Human Services. Leia looks forward to her long walks with Ryan. He communicates well, provides pictures, and is on time. Thank you Ryan!"</p><div class="author">— Karen McDaris · Google Business</div></div>
-      <div class="card review-card reveal reveal-delay-5"><div class="stars">⭐⭐⭐⭐⭐</div><p>"Ryan took exceptional care of my diabetic dog, Badger, and I couldn't be happier with the experience. Caring for a diabetic dog requires attention to detail, consistency, and compassion, and Ryan exceeded my expectations in every way. He made sure Badger received his meals and insulin on schedule, kept me updated with messages and photos, and treated him like he was part of the family. It gave me complete peace of mind knowing Badger was in such capable and caring hands. I highly recommend Ryan to anyone looking for a trustworthy, dependable, and compassionate dog sitter—especially if your pet has special medical needs."</p><div class="author">— Bob Runion · Google Business</div></div>
-      <div class="card review-card reveal reveal-delay-5"><div class="stars">⭐⭐⭐⭐⭐</div><p>"Working with Ryan at Spare Human Services has been an absolute game changer for me and my pack of five dogs — and when I say five very different personalities, I mean VERY different personalities! Ryan has taken the time to get to know each of them individually, understand what they need, and meet them where they are. He's been working with Emmitt on walking properly on a leash, and Ryan is patient and consistent with him — I'm already seeing a difference. The peace of mind that comes from knowing my dogs are comfortable and in good hands is priceless."</p><div class="author">— Susan Fousek · Google Business</div></div>
-      <div class="card review-card reveal reveal-delay-6"><div class="stars">⭐⭐⭐⭐⭐</div><p>"I had such a great experience with Spare Human Services! Ryan has been wonderful with Maddie and it’s such a relief knowing she’s in good hands when she’s out for her walks. Ryan is very well spoken, reliable, and on time, and my girl Maddie loves him! You can tell there’s genuine care and attention put into the services provided. I appreciate the reliability, communication, and the peace of mind that comes with knowing Maddie is being well taken care of when with Spare Human Services. Highly recommend!"</p><div class="author">— Kendell Presch · Google Business</div></div>
-    </div>
-  </div>
-
-
-  <!-- Review CTA -->
-  <div style="text-align:center; padding: 20px 24px 40px;">
-    <a href="/review.html" style="display:inline-flex; align-items:center; gap:8px; background: rgba(94,234,212,0.08); border: 1px solid rgba(94,234,212,0.25); color: #5eead4; padding: 14px 32px; border-radius: 100px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: all 0.2s ease;">⭐ Share Your Experience — Leave a Review</a>
-  </div>
-</div>
-
   <div class="section reveal" id="faq" style="padding-top: 0;">
     <h2 class="section-title">Frequently Asked Questions</h2>
     <p class="section-sub">Common questions from pet parents in Largo and Pinellas County.</p>
@@ -996,9 +1038,14 @@
 
   <div class="cta-section">
     <div class="cta-card">
-      <h2>Ready to book?</h2>
-      <p style="margin-bottom: 8px;">New here? Start with a free 15-min meet &amp; greet.</p>
-      <p style="margin-bottom: 16px;">Returning client? Book online anytime. Questions? Call or text — most messages answered within the hour.</p>
+      <h2>How it works</h2>
+      <p style="margin-bottom: 28px;">Three steps, about 10 minutes to get started.</p>
+      <div class="steps-grid">
+        <div class="step-card"><div class="step-num">1</div><h3>Book a free meet and greet</h3><p>Pick a time on the calendar. I meet you and your pet at your home for 15 minutes, free.</p></div>
+        <div class="step-card"><div class="step-num">2</div><h3>We agree your pet's routine</h3><p>Feeding, medication, walks, keys, vet details, and what normal looks like for your dog.</p></div>
+        <div class="step-card"><div class="step-num">3</div><h3>Book online anytime</h3><p>Walks, drop-ins, sitting, and overnights on the calendar. Photo and GPS update after every visit.</p></div>
+      </div>
+      <p style="margin-bottom: 16px;">New clients start with a meet and greet. Returning clients can book directly. Questions? Call or text, most messages answered within the hour.</p>
       <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 8px;">
         <a href="/book.html" style="background: #5eead4; color: #0a1628; padding: 12px 28px; border-radius: 100px; font-weight: 800; font-size: 0.95rem;">🗓️ Book Online</a>
         <a href="tel:7273866349" style="background: transparent; border: 1px solid #5eead4; color: #5eead4; padding: 12px 28px; border-radius: 100px; font-weight: 700; font-size: 0.95rem;">📞 (727) 386-6349</a>
