@@ -733,9 +733,14 @@
     .gallery-arrow:hover { background: rgba(94,234,212,0.85); color: #0a1628; }
     .gallery-prev { left: 14px; }
     .gallery-next { right: 14px; }
-    .gallery-dots { display: flex; justify-content: center; gap: 8px; padding: 16px 0 4px; }
-    .gallery-dot { width: 12px; height: 12px; min-width: 12px; min-height: 12px; border-radius: 50%; border: none; background: rgba(255,255,255,0.25); cursor: pointer; padding: 0; }
-    .gallery-dot.active { background: #5eead4; }
+    /* Dec 11 QA fix: dots were 12px targets and could be covered by the
+       fixed mobile bar / Tawk bubble, so taps were refused or swallowed.
+       Now 32px hit targets with the visible dot drawn inside, stacked
+       above anything inside the gallery. */
+    .gallery-dots { position: relative; z-index: 6; display: flex; justify-content: center; gap: 4px; padding: 12px 0 8px; pointer-events: auto; }
+    .gallery-dot { width: 32px; height: 32px; min-width: 32px; min-height: 32px; border-radius: 50%; border: none; background: transparent; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    .gallery-dot::after { content: ''; width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,0.25); transition: background 0.3s, transform 0.3s; }
+    .gallery-dot.active::after { background: #5eead4; transform: scale(1.3); }
     .gallery-count { text-align: center; font-size: 0.82rem; color: #6b829e; padding-bottom: 4px; }
     @media (max-width: 640px) {
       .gallery-section { padding: 36px 16px 4px; }
@@ -798,6 +803,11 @@
     .nav-wrap { z-index: 1000; }
     .hamburger { position: relative; z-index: 1002; flex-shrink: 0; }
     .mobile-overlay { z-index: 999; }
+    /* Custom chat button: the Tawk widget itself is kept hidden until the
+       visitor taps this, so its greeting can never auto-open. It floats
+       above the sticky mobile bar on phones. */
+    #chat-fab { position: fixed; right: 20px; bottom: 20px; z-index: 940; display: flex; align-items: center; gap: 8px; background: #5eead4; color: #0a1628; border: none; border-radius: 100px; padding: 12px 18px; font-weight: 800; font-size: 0.95rem; font-family: inherit; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+    @media (max-width: 768px) { #chat-fab { right: 14px; bottom: 84px; } }
     @media (min-width: 769px) {
       .hamburger { display: none; }
     }
@@ -807,7 +817,7 @@
       .nav-links { z-index: 1000; }
       .hero { min-height: 480px; }
       .hero-content { padding: 40px 20px; }
-      .hero-slide { object-position: center 22%; }
+      .hero-slide { object-position: center 55%; }
       .mobile-cta { padding: 10px 88px 10px 14px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
       .mobile-cta a { white-space: nowrap; font-size: 0.9rem; }
       /* Belt and braces for the Tawk bubble: even if customStyle is
@@ -852,8 +862,8 @@
   <div class="hero">
     <div class="hero-slides">
       <picture style="display:block;width:100%;height:100%;">
-        <source media="(max-width: 768px)" srcset="/banners/carousel/sunset-husky-v2-mobile.jpg" />
-        <img class="hero-slide active" src="/banners/carousel/sunset-husky-v2-1280.jpg" srcset="/banners/carousel/sunset-husky-v2-800.jpg 800w, /banners/carousel/sunset-husky-v2-1280.jpg 1280w" sizes="100vw" fetchpriority="high" alt="Happy husky client dog on a sunset walk in Largo, FL" style="width:100%;height:100%;object-fit:cover;object-position:center 22%;" />
+        <source media="(max-width: 768px)" srcset="/banners/carousel/sunset-husky-v2-mobile.jpg 768w, /banners/carousel/sunset-husky-v2-mobile-1080.jpg 1080w" sizes="100vw" />
+        <img class="hero-slide active" src="/banners/carousel/sunset-husky-v2-1280.jpg" srcset="/banners/carousel/sunset-husky-v2-800.jpg 800w, /banners/carousel/sunset-husky-v2-1280.jpg 1280w" sizes="100vw" fetchpriority="high" alt="Happy husky client dog on a sunset walk in Largo, FL" style="width:100%;height:100%;object-fit:cover;object-position:center 55%;" />
       </picture>
     </div>
     <div class="hero-overlay"></div>
@@ -1238,20 +1248,54 @@
     <a class="cta-book" href="/book.html">Book Online</a>
     <a class="cta-call" href="tel:7273866349">Call or Text</a>
   </div>
+  <button id="chat-fab" type="button" aria-label="Chat with us">&#128172; Chat with us</button>
 
 <!--Start of Tawk.to Script-->
 <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-/* Mobile QA fix Dec 11: lift the chat bubble above the sticky
-   mobile booking bar (bar is about 64px tall) so it never covers
-   the "Call or Text" button, and keep the widget minimised on
-   load so its greeting popup never covers the hero CTAs. */
+/* Dec 11 mobile QA fix: Tawk's greeting / attention grabber is a dashboard
+   setting and cannot be disabled from the embed code, and Tawk_API.minimize()
+   on load does not stop it expanding about 60-90 seconds later (seen in the
+   Dec 11 11:05 QA at 540px). So on this page the widget is kept hidden with
+   hideWidget() until the visitor taps the Chat button, which is the only way
+   the chat opens. There is no auto-open path left in this code. */
 Tawk_API.customStyle={visibility:{desktop:{position:'br',xOffset:20,yOffset:20},mobile:{position:'br',xOffset:16,yOffset:118}}};
-Tawk_API.onLoad=function(){ if(window.innerWidth<=768){ try{Tawk_API.minimize();}catch(e){} } };
-/* Re-fix Dec 11: Tawk customStyle was not honoured in the rendered page,
-   so force the widget container above the sticky mobile bar (bar is about
-   64px tall; 118px clears it) with a MutationObserver, re-applied on
-   resize and for 30 seconds after load. */
+var tawkLoaded=false, tawkPendingOpen=false, tawkLoadStarted=false;
+function openChat(){
+  var fab=document.getElementById('chat-fab');
+  if(window.Tawk_API && tawkLoaded){
+    try{ Tawk_API.showWidget(); Tawk_API.maximize(); }catch(e){}
+    if(fab) fab.style.display='none';
+  } else {
+    tawkPendingOpen=true;
+    loadTawkOnce();
+    if(fab) fab.textContent='Opening chat...';
+  }
+}
+Tawk_API.onLoad=function(){
+  tawkLoaded=true;
+  var fab=document.getElementById('chat-fab');
+  if(tawkPendingOpen){
+    tawkPendingOpen=false;
+    try{ Tawk_API.showWidget(); Tawk_API.maximize(); }catch(e){}
+    if(fab) fab.style.display='none';
+  } else {
+    try{ Tawk_API.hideWidget(); }catch(e){}
+    if(fab){ fab.style.display='flex'; fab.textContent='Chat with us'; }
+  }
+};
+Tawk_API.onChatMinimized=function(){
+  try{ Tawk_API.hideWidget(); }catch(e){}
+  var fab=document.getElementById('chat-fab');
+  if(fab){ fab.style.display='flex'; fab.textContent='Chat with us'; }
+};
+Tawk_API.onChatEnded=function(){
+  try{ Tawk_API.hideWidget(); }catch(e){}
+  var fab=document.getElementById('chat-fab');
+  if(fab){ fab.style.display='flex'; fab.textContent='Chat with us'; }
+};
+/* Belt and braces: if the widget ever becomes visible without the visitor
+   tapping Chat, push it above the sticky mobile bar. */
 function liftTawkBubble(){
   if(window.innerWidth>768) return;
   var els=document.querySelectorAll('[id^="tawkchat"], iframe[title="chat widget"]');
@@ -1272,11 +1316,10 @@ function loadTawk(){
   s1.setAttribute('crossorigin','*');
   s0.parentNode.insertBefore(s1,s0);
 }
+function loadTawkOnce(){ if(tawkLoadStarted) return; tawkLoadStarted=true; loadTawk(); }
 if(window.innerWidth<=768){
-  /* On phones, do not load chat until the visitor has had a clear
-     look at the hero: 8 seconds, or first scroll / touch / click. */
-  var tawkLoaded=false;
-  function loadTawkOnce(){ if(tawkLoaded) return; tawkLoaded=true; loadTawk(); }
+  /* On phones, do not load chat until the visitor has had a clear look
+     at the hero: 8 seconds, or first scroll / touch / click. */
   setTimeout(loadTawkOnce, 8000);
   ['scroll','touchstart','click'].forEach(function(ev){
     window.addEventListener(ev, loadTawkOnce, {once:true, passive:true});
@@ -1284,6 +1327,7 @@ if(window.innerWidth<=768){
 } else {
   loadTawk();
 }
+document.getElementById('chat-fab').addEventListener('click', openChat);
 </script>
 <!--End of Tawk.to Script-->
   <script>
@@ -1300,9 +1344,14 @@ if(window.innerWidth<=768){
       slides.forEach(function (img) { captions.push(img.alt); });
       slides.forEach(function (_, i) {
         var d = document.createElement('button');
+        d.type = 'button';
         d.className = 'gallery-dot' + (i === 0 ? ' active' : '');
         d.setAttribute('aria-label', 'Go to photo ' + (i + 1));
         d.addEventListener('click', function () { goTo(i); restart(); });
+        /* Touchend as well as click: on some phones the tap is swallowed
+           before click fires, which made the dots look dead. preventDefault
+           here stops the duplicate click that would follow the tap. */
+        d.addEventListener('touchend', function (e) { e.preventDefault(); goTo(i); restart(); }, { passive: false });
         dotsWrap.appendChild(d);
       });
       var dots = dotsWrap.querySelectorAll('.gallery-dot');
