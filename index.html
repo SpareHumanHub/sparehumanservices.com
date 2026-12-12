@@ -758,7 +758,7 @@
        The gallery section also gets 96px bottom padding on mobile
        so the dots can be scrolled well clear of the bar. */
     .gallery-dots { position: absolute; left: 16px; right: 16px; bottom: 8px; z-index: 1000; display: flex; justify-content: center; flex-wrap: nowrap; gap: 4px; padding: 0; box-sizing: border-box; pointer-events: auto; }
-    @media (max-width: 768px) { .gallery-section { padding-bottom: 96px; } }
+    @media (max-width: 768px) { .gallery-section { padding-bottom: 96px; } .gallery-dot { width: 24px; height: 24px; min-width: 24px; min-height: 24px; } .gallery-dots { gap: 2px; } }
     .gallery-dot { width: 32px; height: 32px; min-width: 32px; min-height: 32px; border-radius: 50%; border: none; background: transparent; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
     .gallery-dot::after { content: ''; width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,0.25); transition: background 0.3s, transform 0.3s; }
     .gallery-dot.active::after { background: #5eead4; transform: scale(1.3); }
@@ -949,6 +949,10 @@
     <div class="gallery" id="photo-gallery">
       <div class="gallery-frame">
       <img class="gallery-slide active" src="/banners/carousel/husky-smile-v2-800.jpg" srcset="/banners/carousel/husky-smile-v2-800.jpg 800w, /banners/carousel/husky-smile-v2-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 960px" alt="A happy walk in Largo, FL" fetchpriority="high" />
+      <img class="gallery-slide" src="/banners/carousel/lights-tunnel-dec12-800.jpg" srcset="/banners/carousel/lights-tunnel-dec12-800.jpg 800w, /banners/carousel/lights-tunnel-dec12-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 960px" alt="Evening walk under the Christmas lights in Largo, FL" loading="lazy" decoding="async" />
+      <img class="gallery-slide" src="/banners/carousel/lake-senior-dec12-800.jpg" srcset="/banners/carousel/lake-senior-dec12-800.jpg 800w, /banners/carousel/lake-senior-dec12-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 960px" alt="Senior pup enjoying a lakeside walk in Pinellas County" loading="lazy" decoding="async" />
+      <img class="gallery-slide" src="/banners/carousel/nose-pool-dec12-800.jpg" srcset="/banners/carousel/nose-pool-dec12-800.jpg 800w, /banners/carousel/nose-pool-dec12-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 960px" alt="Boop. A friendly face during a home visit" loading="lazy" decoding="async" />
+      <img class="gallery-slide" src="/banners/carousel/glow-collar-dec12-800.jpg" srcset="/banners/carousel/glow-collar-dec12-800.jpg 800w, /banners/carousel/glow-collar-dec12-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 960px" alt="Safe and seen on an evening walk in Largo, FL" loading="lazy" decoding="async" />
       <img class="gallery-slide" src="/banners/carousel/sunset-husky-v2-800.jpg" srcset="/banners/carousel/sunset-husky-v2-800.jpg 800w, /banners/carousel/sunset-husky-v2-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 960px" alt="Sunset walk in Largo, FL" loading="lazy" decoding="async" />
       <img class="gallery-slide" src="/banners/carousel/senior-tan-v2-800.jpg" srcset="/banners/carousel/senior-tan-v2-800.jpg 800w, /banners/carousel/senior-tan-v2-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 960px" alt="Senior pup out for a walk in Largo, FL" loading="lazy" decoding="async" />
       <img class="gallery-slide" src="/banners/carousel/husky-sitting-v2-800.jpg" srcset="/banners/carousel/husky-sitting-v2-800.jpg 800w, /banners/carousel/husky-sitting-v2-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 960px" alt="All smiles after a walk in Largo, FL" loading="lazy" decoding="async" />
@@ -965,7 +969,7 @@
         <button class="gallery-arrow gallery-next" id="gallery-next" aria-label="Next photo">&#8250;</button>
         <div class="gallery-dots" id="gallery-dots"></div>
       </div>
-      <p class="gallery-count" id="gallery-count">1 of 12</p>
+      <p class="gallery-count" id="gallery-count">1 of 16</p>
     </div>
   </section>
 
