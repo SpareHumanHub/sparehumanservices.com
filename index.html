@@ -870,6 +870,7 @@
   </style>
   <link rel="icon" type="image/jpeg" href="/logo.jpg" />
   <link rel="apple-touch-icon" href="/logo.jpg" />
+  <link rel="stylesheet" href="/css/nav-more.css" />
 </head>
 <body style="overflow-x: hidden;">
 
@@ -880,11 +881,16 @@
       <div class="nav-links" id="mobile-nav">
         <a href="#services">Services</a>
         <a href="#coverage">Coverage</a>
-        <a href="/blog/">Blog</a>
         <a href="#reviews">Reviews</a>
         <a href="#faq">FAQ</a>
-        <a href="/referrals.html">Referrals</a>
-        <a href="/printable-pet-moments.html">Pet Prints</a>
+        <div class="nav-more">
+          <button class="nav-more-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="nav-more-menu">More <span class="nav-more-caret" aria-hidden="true">&#9662;</span></button>
+          <div class="nav-more-menu" id="nav-more-menu">
+            <a href="/blog/">Blog</a>
+            <a href="/referrals.html">Referrals</a>
+            <a href="/printable-pet-moments.html">Pet Prints</a>
+          </div>
+        </div>
       </div>
       <div class="nav-actions">
         <a class="nav-phone" href="/book.html" style="background:transparent;border:1px solid #5eead4;color:#5eead4;">Book Now</a>
@@ -1541,5 +1547,6 @@ document.querySelectorAll('.grid, .reviews-grid, .faq-grid, .services-grid').for
 
   <script src="/js/ga4-events.js" defer></script>
 <script src="/js/paw-trail.js" defer></script>
+<script src="/js/nav-more.js" defer></script>
 </body>
 </html>
