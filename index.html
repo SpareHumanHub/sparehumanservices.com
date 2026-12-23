@@ -480,12 +480,18 @@
     .trust-pill { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); padding: 8px 18px; border-radius: 100px; font-size: 0.82rem; font-weight: 600; color: #c8d6e5; }
     .trust-pill span { color: #5eead4; }
 
-    /* Stats bar */
+    /* Walking health stats (updated weekly from Health Connect, see scripts note in repo) */
     .stats-bar { max-width: 1200px; margin: -40px auto 0; padding: 0 24px; position: relative; z-index: 10; }
-    .stats-inner { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; background: rgba(94,234,212,0.04); border: 1px solid rgba(94,234,212,0.12); border-radius: 24px; padding: 32px; }
+    .stats-inner { background: linear-gradient(135deg, rgba(94,234,212,0.07), rgba(245,197,66,0.05)); border: 1px solid rgba(94,234,212,0.16); border-radius: 24px; padding: 36px 32px 28px; text-align: center; }
+    .stats-inner h2 { font-size: 1.7rem; font-weight: 800; color: #fff; margin-bottom: 10px; }
+    .stats-inner h2 .gold { color: #f5c542; }
+    .stats-lede { max-width: 720px; margin: 0 auto 26px; color: #c8d6e5; line-height: 1.6; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
     .stat { text-align: center; }
-    .stat .num { font-size: 2rem; font-weight: 800; color: #5eead4; }
+    .stat .num { font-size: 2.2rem; font-weight: 800; color: #5eead4; }
+    .stat .num.gold { color: #f5c542; }
     .stat .label { font-size: 0.82rem; color: #8ba3c0; margin-top: 4px; }
+    .stats-note { margin-top: 22px; font-size: 0.78rem; color: #8ba3c0; }
 
     /* Sections */
     .section { max-width: 1200px; margin: 0 auto; padding: 80px 24px; }
@@ -985,14 +991,20 @@
     </div>
   </section>
 
+  <!-- WALKING-STATS:START updated weekly from Health Connect; totals since tracking began 2026-12-12 -->
   <div class="stats-bar reveal">
     <div class="stats-inner">
-      <div class="stat"><div class="num">6am</div><div class="label">Earliest availability</div></div>
-      <div class="stat"><div class="num">$100</div><div class="label">Overnight flat rate</div></div>
-      <div class="stat"><div class="num">7+</div><div class="label">Pinellas neighborhoods served</div></div>
-      <div class="stat"><div class="num">100%</div><div class="label">Licensed & insured</div></div>
+      <h2>Walking is one of the best things you can do for <span class="gold">your health</span></h2>
+      <p class="stats-lede">It is great for your dog too: a healthier weight, a calmer mind, and a happier pup at home. Since Spare Human started tracking on December 12, 2026, those daily walks have really added up.</p>
+      <div class="stats-grid">
+        <div class="stat"><div class="num" id="walk-miles">35.7</div><div class="label">Miles walked</div></div>
+        <div class="stat"><div class="num gold" id="walk-calories">4,600</div><div class="label">Active calories burned</div></div>
+        <div class="stat"><div class="num" id="walk-steps">86,848</div><div class="label">Steps taken</div></div>
+      </div>
+      <p class="stats-note" id="walk-updated">Updated weekly from my health tracker. Totals as of December 23, 2026, counting all tracked movement since December 12, 2026.</p>
     </div>
   </div>
+  <!-- WALKING-STATS:END -->
 
   <div class="section reveal">
     <div class="intro">
