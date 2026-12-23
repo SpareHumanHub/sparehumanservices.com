@@ -480,8 +480,12 @@
     .trust-pill { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); padding: 8px 18px; border-radius: 100px; font-size: 0.82rem; font-weight: 600; color: #c8d6e5; }
     .trust-pill span { color: #5eead4; }
 
-    /* Walking health stats (updated weekly from Health Connect, see scripts note in repo) */
-    .stats-bar { max-width: 1200px; margin: -40px auto 0; padding: 0 24px; position: relative; z-index: 10; }
+    /* Walking health stats (updated weekly from Health Connect, see scripts note in repo).
+       Dec 23: this card used to sit under the hero with a -40px top margin
+       overlapping it. It now follows the photo gallery, so the negative
+       margin pulled it up over the gallery frame and the "N of 16" counter.
+       Positive margin keeps a clean gap below the gallery on all sizes. */
+    .stats-bar { max-width: 1200px; margin: 32px auto 0; padding: 0 24px; position: relative; z-index: 10; }
     .stats-inner { background: linear-gradient(135deg, rgba(94,234,212,0.07), rgba(245,197,66,0.05)); border: 1px solid rgba(94,234,212,0.16); border-radius: 24px; padding: 36px 32px 28px; text-align: center; }
     .stats-inner h2 { font-size: 1.7rem; font-weight: 800; color: #fff; margin-bottom: 10px; }
     .stats-inner h2 .gold { color: #f5c542; }
@@ -741,7 +745,7 @@
     .mobile-overlay.show { opacity: 1; visibility: visible; }
 
     /* Photo gallery carousel - real photos at full brightness, fixed 16:9 frame */
-    .gallery-section { max-width: 1000px; margin: 0 auto; padding: 48px 24px 8px; }
+    .gallery-section { max-width: 1000px; margin: 0 auto; padding: 48px 24px 16px; }
     .gallery-title { font-size: 1.9rem; font-weight: 800; color: #fff; text-align: center; margin-bottom: 8px; }
     .gallery-sub { font-size: 1rem; color: #8ba3c0; text-align: center; margin-bottom: 28px; }
     .gallery { position: relative; z-index: 20; border-radius: 24px; overflow: hidden; border: 1px solid rgba(94,234,212,0.2); box-shadow: 0 12px 40px rgba(0,0,0,0.35); background: #050d1a; }
@@ -761,16 +765,17 @@
        caption text, which has extra bottom padding to clear them),
        with z-index 1000 so they paint and receive taps above the
        fixed sticky bar even if the frame bottom sits under it.
-       The gallery section also gets 96px bottom padding on mobile
-       so the dots can be scrolled well clear of the bar. */
+       Dec 23: the walking-stats card now follows the gallery, so the
+       old 96px mobile bottom padding is gone; normal 16px spacing plus
+       the stats card's positive top margin separates the sections. */
     .gallery-dots { position: absolute; left: 16px; right: 16px; bottom: 8px; z-index: 1000; display: flex; justify-content: center; flex-wrap: nowrap; gap: 4px; padding: 0; box-sizing: border-box; pointer-events: auto; }
-    @media (max-width: 768px) { .gallery-section { padding-bottom: 96px; } .gallery-dot { width: 24px; height: 24px; min-width: 24px; min-height: 24px; } .gallery-dots { gap: 2px; } }
+    @media (max-width: 768px) { .gallery-section { padding-bottom: 16px; } .gallery-dot { width: 24px; height: 24px; min-width: 24px; min-height: 24px; } .gallery-dots { gap: 2px; } }
     .gallery-dot { width: 32px; height: 32px; min-width: 32px; min-height: 32px; border-radius: 50%; border: none; background: transparent; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
     .gallery-dot::after { content: ''; width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,0.25); transition: background 0.3s, transform 0.3s; }
     .gallery-dot.active::after { background: #5eead4; transform: scale(1.3); }
-    .gallery-count { text-align: center; font-size: 0.82rem; color: #6b829e; padding-bottom: 4px; }
+    .gallery-count { text-align: center; font-size: 0.82rem; color: #6b829e; margin: 0; padding: 10px 0 12px; }
     @media (max-width: 640px) {
-      .gallery-section { padding: 36px 16px 96px; }
+      .gallery-section { padding: 36px 16px 16px; }
       .gallery-title { font-size: 1.5rem; }
       .gallery-arrow { width: 44px; height: 44px; }
       .gallery-prev { left: 8px; }
@@ -857,11 +862,9 @@
       .hero-overlay { display: none; }
       .hero-content { padding: 40px 20px 32px; }
       .hero-slide { object-position: center 80% !important; }
-      /* Dec 11 QA, gallery dots: the 640px rule overrode the 768px
-         96px bottom padding back to 4px, and the stats bar's -40px top
-         margin pulled its card up over the gallery frame and counter.
-         Keep the clearance and remove the overlap on phones. */
-      .stats-bar { margin-top: 0; }
+      /* Dec 23: walking-stats card follows the gallery; keep a clear
+         gap below the gallery counter on phones, no overlap. */
+      .stats-bar { margin-top: 16px; padding: 0 16px; }
       .mobile-cta { padding: 10px 88px 10px 14px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
       .mobile-cta a { white-space: nowrap; font-size: 0.9rem; }
       /* Belt and braces for the Tawk bubble: even if customStyle is
