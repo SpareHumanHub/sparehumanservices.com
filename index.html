@@ -769,8 +769,10 @@
        old 96px mobile bottom padding is gone; normal 16px spacing plus
        the stats card's positive top margin separates the sections. */
     .gallery-dots { position: absolute; left: 16px; right: 16px; bottom: 8px; z-index: 1000; display: flex; justify-content: center; flex-wrap: nowrap; gap: 4px; padding: 0; box-sizing: border-box; pointer-events: auto; }
-    @media (max-width: 768px) { .gallery-section { padding-bottom: 16px; } .gallery-dot { width: 24px; height: 24px; min-width: 24px; min-height: 24px; } .gallery-dots { gap: 2px; } }
-    .gallery-dot { width: 32px; height: 32px; min-width: 32px; min-height: 32px; border-radius: 50%; border: none; background: transparent; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    @media (max-width: 768px) { .gallery-section { padding-bottom: 16px; } .gallery-dot { height: 24px; min-height: 24px; max-width: 24px; } .gallery-dots { gap: 2px; } }
+    /* Dec 23: 26 slides, dots flex-shrink to fit the frame width on
+       phones instead of overflowing at a fixed 32px each. */
+    .gallery-dot { flex: 1 1 0; width: 32px; max-width: 32px; height: 32px; min-width: 0; min-height: 32px; border-radius: 50%; border: none; background: transparent; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
     .gallery-dot::after { content: ''; width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,0.25); transition: background 0.3s, transform 0.3s; }
     .gallery-dot.active::after { background: #5eead4; transform: scale(1.3); }
     .gallery-count { text-align: center; font-size: 0.82rem; color: #6b829e; margin: 0; padding: 10px 0 12px; }
@@ -985,12 +987,22 @@
       <img class="gallery-slide" src="/banners/carousel/golden-roll-v2-800.jpg" srcset="/banners/carousel/golden-roll-v2-800.jpg 800w, /banners/carousel/golden-roll-v2-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 960px" alt="Rolling in the grass" loading="lazy" decoding="async" />
       <img class="gallery-slide" src="/banners/carousel/two-pups-walk-dec14-800.jpg" srcset="/banners/carousel/two-pups-walk-dec14-800.jpg 800w, /banners/carousel/two-pups-walk-dec14-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 960px" alt="Two pups out together in Pinellas County" loading="lazy" decoding="async" />
       <img class="gallery-slide" src="/banners/carousel/lakeside-stroll-dec14-800.jpg" srcset="/banners/carousel/lakeside-stroll-dec14-800.jpg 800w, /banners/carousel/lakeside-stroll-dec14-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 960px" alt="Lakeside stroll on a sunny Pinellas day" loading="lazy" decoding="async" />
+      <img class="gallery-slide" src="/banners/carousel/sunny-sidewalk-closeup-dec23-800.jpg" srcset="/banners/carousel/sunny-sidewalk-closeup-dec23-800.jpg 800w, /banners/carousel/sunny-sidewalk-closeup-dec23-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 960px" alt="Sunny sidewalk close-up in Pinellas County" loading="lazy" decoding="async" />
+      <img class="gallery-slide" src="/banners/carousel/sidewalk-stroll-dec23-800.jpg" srcset="/banners/carousel/sidewalk-stroll-dec23-800.jpg 800w, /banners/carousel/sidewalk-stroll-dec23-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 960px" alt="Out for a sunny sidewalk stroll" loading="lazy" decoding="async" />
+      <img class="gallery-slide" src="/banners/carousel/looking-up-dec23-800.jpg" srcset="/banners/carousel/looking-up-dec23-800.jpg 800w, /banners/carousel/looking-up-dec23-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 960px" alt="Looking up mid-walk in Pinellas County" loading="lazy" decoding="async" />
+      <img class="gallery-slide" src="/banners/carousel/belly-roll-dec23-800.jpg" srcset="/banners/carousel/belly-roll-dec23-800.jpg 800w, /banners/carousel/belly-roll-dec23-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 960px" alt="Belly roll break in the grass" loading="lazy" decoding="async" />
+      <img class="gallery-slide" src="/banners/carousel/belly-rub-dec23-800.jpg" srcset="/banners/carousel/belly-rub-dec23-800.jpg 800w, /banners/carousel/belly-rub-dec23-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 960px" alt="Belly rubs are part of the job" loading="lazy" decoding="async" />
+      <img class="gallery-slide" src="/banners/carousel/grass-roll-dec23-800.jpg" srcset="/banners/carousel/grass-roll-dec23-800.jpg 800w, /banners/carousel/grass-roll-dec23-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 960px" alt="Rolling in the grass on a sunny day" loading="lazy" decoding="async" />
+      <img class="gallery-slide" src="/banners/carousel/husky-sidewalk-dec23-800.jpg" srcset="/banners/carousel/husky-sidewalk-dec23-800.jpg 800w, /banners/carousel/husky-sidewalk-dec23-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 960px" alt="Happy husky out on the sidewalk" loading="lazy" decoding="async" />
+      <img class="gallery-slide" src="/banners/carousel/husky-closeup-dec23-800.jpg" srcset="/banners/carousel/husky-closeup-dec23-800.jpg 800w, /banners/carousel/husky-closeup-dec23-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 960px" alt="Husky close-up during a walk" loading="lazy" decoding="async" />
+      <img class="gallery-slide" src="/banners/carousel/looking-back-dec23-800.jpg" srcset="/banners/carousel/looking-back-dec23-800.jpg 800w, /banners/carousel/looking-back-dec23-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 960px" alt="Looking back on a Pinellas County walk" loading="lazy" decoding="async" />
+      <img class="gallery-slide" src="/banners/carousel/scruffy-closeup-dec23-800.jpg" srcset="/banners/carousel/scruffy-closeup-dec23-800.jpg 800w, /banners/carousel/scruffy-closeup-dec23-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 960px" alt="Scruffy close-up, ready to go" loading="lazy" decoding="async" />
         <div class="gallery-caption" id="gallery-caption">A happy walk in Largo, FL</div>
         <button class="gallery-arrow gallery-prev" id="gallery-prev" aria-label="Previous photo">&#8249;</button>
         <button class="gallery-arrow gallery-next" id="gallery-next" aria-label="Next photo">&#8250;</button>
         <div class="gallery-dots" id="gallery-dots"></div>
       </div>
-      <p class="gallery-count" id="gallery-count">1 of 16</p>
+      <p class="gallery-count" id="gallery-count">1 of 26</p>
     </div>
   </section>
 
